@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naomi’s Coffee Corner ☕</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Naomi’s Coffee Corner ☕</h1>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#signup">Join Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Menu -->
+    <section id="menu">
+      <h2>Our Top Drinks</h2>
+      <ul id="coffeeList"></ul>
+      <button id="showMore">Show More</button>
+
+      <div id="extraInfo" style="display:none;">
+        <p>Brewed with the spirit of Guatemalan tradition.💖</p>
+        <p>Wake up with Guatemalan magic in every sip ✨</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Form -->
+    <section id="signup">
+      <h2>Join Our Coffee Club</h2>
+      <form id="joinForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Your name">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="you@example.com">
+
+        <button type="submit">Join Now</button>
+      </form>
+    </section>
+
+    <!-- Section 3: Table -->
+    <section id="contact">
+      <h2>Opening Hours</h2>
+      <p>You can contact us at 203-809-0620🐣</p>
+      
+
+      <table>
+        <tr><th>Day</th><th>Hours</th></tr>
+        <tr><td>Mon–Fri</td><td>8am – 6pm</td></tr>
+        <tr><td>Saturday</td><td>9am – 4pm</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </section>
+
+    <!-- Section 4: Gallery -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <ul id="galleryList">
+        <li>
+          <strong>Guatemalan Espresso</strong><br>
+          <img src="https://wattsncoffee.com/cdn/shop/files/WNC-Label-Guatemala_1273x.jpg" alt="Guatemalan espresso cup" width="150">
+        </li>
+        <li>
+          <strong>Latte Art Heart</strong><br>
+          <img src="https://images.stockcake.com/public/7/3/2/7321c4c8-77be-4092-bc56-de0fef38fe10_large/heart-latte-art-stockcake.jpg" alt="Latte art heart" width="150">
+        </li>
+        <li>
+          <strong>Frappuccino</strong><br>
+          <img src="https://www.thehungrybites.com/wp-content/uploads/2023/06/coffee-ice-cream-frappe-frappuccino-feat.jpg" alt="frappuccino" width="150">
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>2025 Naomi’s Coffee Corner | <a href="#">Back to top</a></p>
+  </footer>
+
+  <script>
+    // Initial Coffee Drinks
+    const coffees = [
+      { name: "Antigua Coffee", img: "https://opaqacoffee.com/cdn/shop/files/Antigua_hero_extended.png" },
+      { name: "Orchata Coffee", img: "https://mahatmarice.com/wp-content/uploads/2021/05/Horchata-Whipped-Iced-Dalgona-Coffee.jpg" },
+      { name: "Churro Coffee", img: "https://www.folgerscoffee.com/folgers/recipes/_Hero%20Images/Detail%20Pages/79994/image-thumb__79994__schema_image/Churro.85e867db.jpg" },
+      { name: "Tres Leches Coffee", img: "https://www.fooddiaryofacitygirl.com/wp-content/uploads/2020/04/FullSizeRender-11-768x1024.jpg" },
+      { name: "Mocha Coffee", img: "https://hoxtoncoffee.com/cdn/shop/articles/latte-art-on-mocha_1200x1200.jpg" }
+    ];
+
+    // Extra drinks
+    const extraCoffees = [
+      { name: "Iced Coffee", img: "https://frostingandfettuccine.com/wp-content/uploads/2022/12/Caramel-Iced-Coffee-6.jpg" },
+      { name: "Latte", img: "https://nucleuscoffee.com/cdn/shop/articles/Latte-recipe.jpg" },
+      { name: "Cappuccino", img: "https://www.livingnorth.com/images/media/articles/food-and-drink/eat-and-drink/coffee.png" }
+    ];
+
+    // Desserts
+    const desserts = [
+      { name: "Rellenitos", img: "https://alchetron.com/cdn/rellenitos-de-pltano-d2cc27f2-b8e5-4486-8435-62668c64111-resize-750.jpeg" },
+      { name: "Buñuelos", img: "https://okdiario.com/img/2019/02/28/receta-de-bunuelos-de-canela.jpg" },
+      { name: "Torrejas", img: "https://www.196flavors.com/wp-content/uploads/2019/01/torrejas-2-FP-500x375.jpg" },
+      { name: "Tres Leches", img: "https://i0.wp.com/fortheloveofsazon.com/wp-content/uploads/2020/12/IMG_3182.jpg" }
+    ];
+
+    // Render coffee list
+    function renderCoffees(list) {
+      const container = document.getElementById("coffeeList");
+      container.innerHTML = "";
+      list.forEach(coffee => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${coffee.name}</strong><br><img src="${coffee.img}" alt="${coffee.name}" width="150">`;
+        container.appendChild(li);
+      });
+    }
+
+    renderCoffees(coffees);
+
+    // Show more button
+    document.getElementById("showMore").addEventListener("click", () => {
+      const fullList = [...coffees, ...extraCoffees];
+      renderCoffees(fullList);
+
+      // Desserts section
+      if (!document.getElementById("desserts")) {
+        const dessertSection = document.createElement("section");
+        dessertSection.id = "desserts";
+        dessertSection.innerHTML = "<h2>Desserts</h2>";
+        const ul = document.createElement("ul");
+        desserts.forEach(dessert => {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${dessert.name}</strong><br><img src="${dessert.img}" alt="${dessert.name}" width="150">`;
+          ul.appendChild(li);
+        });
+        dessertSection.appendChild(ul);
+        document.querySelector("main").appendChild(dessertSection);
+      }
+
+      // Slide down extra info
+      $("#extraInfo").slideDown();
+    });
+
+    // Form validation
+    document.getElementById("joinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      if (!name || !email) {
+        alert("Please enter both name and email!");
+      } else {
+        alert(`Thanks for joining, ${name}!`);
+        document.getElementById("joinForm").reset();
+      }
+    });
+  </script>
+</body>
+</html>
